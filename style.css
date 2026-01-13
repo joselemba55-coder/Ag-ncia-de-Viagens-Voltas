@@ -1,0 +1,1029 @@
+:root {
+    --principal: #ffb50a;
+    --escuro: #1a1a1a;
+    --cinza: #af7d7d;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.social-float {
+    position: fixed;
+    right: 20px;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 999;
+}
+
+.social-float a {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.whatsapp { background: #25d366; }
+.facebook { background: #1877f2; }
+.instagram { background: #e1306c; }
+
+
+body {
+    color: var(--escuro);
+    scroll-behavior: smooth; /* rolagem suave */
+    scroll-behavior: smooth;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: white;
+    z-index: 9999; /* garante que fica acima de tudo */ 
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 45px;
+}
+
+.destaque {
+    color: var(--principal);
+}
+
+/* MENU LINKS */
+.menu a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: var(--escuro);
+    font-weight: 500;
+    position: relative;
+    padding: 8px 18px;
+    border-radius: 30px;
+    transition: all 0.35s ease;
+}
+
+/* círculo ao passar o mouse */
+.menu a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--principal);
+    border-radius: 30px;
+    transform: scale(0.6);
+    opacity: 0;
+    transition: all 0.35s ease;
+}
+
+.menu a:hover {
+    color: white;
+    background: var(--principal);
+}
+
+.menu a:hover::before {
+    transform: scale(1);
+    opacity: 1;
+}
+
+/* BOTÃO MENU */
+.menu-btn {
+    display: none;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* MENU MOBILE */
+@media (max-width: 900px) {
+    .menu {
+        position: fixed;  /* em vez de absolute */
+        top: 80px;
+        right: 20px;
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+        display: none;
+        flex-direction: column;
+        padding: 25px;
+        gap: 18px;
+        z-index: 99999; /* acima do slider */
+    }
+
+    .menu.active {
+        display: flex;
+    }
+}
+
+/* animação suave */
+@keyframes fadeMenu {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 90vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* SLIDER */
+.hero-slider {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* TEXTO */
+.hero-content {
+    position: absolute;
+    top: 50%;
+    right: 60px;
+    transform: translateY(-50%);
+    max-width: 500px;
+    color: white;
+    z-index: 2;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .hero-content {
+        right: 20px;
+        left: 20px;
+        text-align: center;
+    }
+}
+/* EFEITO ZOOM */
+.slide.zoom {
+    animation: zoomEffect 10s ease-in-out forwards;
+}
+
+@keyframes zoomEffect {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.08);
+    }
+}
+
+/* BOLINHAS */
+.dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 3;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: white;
+    transform: scale(1.3);
+}
+
+/* Serviços */
+
+.services-section {
+    padding:  80px 20px 40px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: 42px;
+    color: #0a1f44;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 50px;
+    color: #666;
+}
+
+.card {
+    background: #ffb50a;
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.15),
+        rgba(255,255,255,0)
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 2;
+}
+
+/* Mostrar brilho no hover */
+.card:hover::after {
+    opacity: 1;
+}
+
+
+.card h2 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 25px;
+    border-left: 5px solid #fff;
+    padding-left: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+ul {
+    list-style: none;
+}
+
+ul li {
+    font-size: 16px;
+    padding: 10px 0;
+    color: #fff;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 25px;
+}
+
+ul li::before {
+    content: "✔";
+    color: #fff;
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+/* Card Serviços de Vistos */
+.card-vistos {
+    position: relative;
+    background-image: url("../img/visto1.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Card Tipos de Visto */
+.card-tipos-visto {
+    position: relative;
+    background-image: url("../img/documentos.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Card Tratamento de Documentos */
+.card-documentos {
+    position: relative;
+    background-image: url("../img/ulti.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Overlay semi-transparente aplicado a todos os cards */
+.card-vistos::before,
+.card-tipos-visto::before,
+.card-documentos::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 31, 68, 0.5); /* 50% transparente */
+    z-index: 1;
+}
+
+/* Conteúdo acima do overlay */
+.card-vistos * ,
+.card-tipos-visto * ,
+.card-documentos * {
+    position: relative;
+    z-index: 2;
+}
+
+
+.card-reconhecimento {
+    position: relative;
+    background-image: url("../img/reconhe.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Overlay semi-transparente */
+.card-reconhecimento::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 31, 68, 0.5); /* 0.5 = 50% transparente */
+    z-index: 1;
+}
+
+/* Conteúdo do card acima do overlay */
+.card-reconhecimento * {
+    position: relative;
+    z-index: 2;
+}
+
+@media(max-width: 768px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+}
+.services-section .card:last-child {
+    margin-bottom: 0;
+}
+
+
+/* SEÇÃO DESTINOS */
+
+.destinos {
+    padding: 40px 20px 80px;
+    text-align: center;
+    border-top: 50px;
+}
+
+.destinos h2 {
+    text-align: center;
+    font-size: 42px;
+    color: #0a1f44;
+    margin-bottom: 10px; /* antes estava 130px */
+}
+
+.destinos-subtitle {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 50px;
+    color: #666;
+}
+
+
+.destino-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+}
+
+.destino-card {
+    background: transparent;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.destino-card img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.destino-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.25);
+}
+
+.destino-card:hover img {
+    transform: scale(1.12);
+}
+
+/* SECÇÃO DIFERENCIAL experiencia */
+.experiencia {
+    position: relative;
+    background-image: url("../img/Porque.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 120px 40px;;
+    color: #fff;
+}
+
+/* Overlay com gradiente */
+.experiencia-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(0,0,0,0.7),
+        rgba(0,0,0,0.4)
+    );
+    z-index: 1;
+}
+
+/* Conteúdo */
+.experiencia-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.experiencia-content h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.experiencia-content p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    opacity: 0.95;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .experiencia {
+        padding: 90px 20px;
+        background-attachment: scroll;
+    }
+
+    .experiencia-content h2 {
+        font-size: 2.1rem;
+    }
+}
+
+/* SOBRE NÓS */
+.sobre-nos {
+    padding: 90px 40px;
+    background-color: #f6f6f6;
+}
+
+/* Texto superior */
+.sobre-nos-top {
+    max-width: 1200px;
+    margin: 0 auto 70px auto;
+    margin-bottom: 60px;
+}
+
+.sobre-nos-top h2 {
+    font-size: 2.6rem;
+    margin-bottom: 25px;
+    color: #1a1a1a;
+}
+
+.sobre-nos-top p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 16px;
+    color: #444;
+}
+
+/* Parte inferior */
+.sobre-nos-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* Imagem */
+.sobre-nos-img img {
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.15);
+    transition: transform 1.2s ease, filter 1.2s ease;
+}
+
+.sobre-nos-img:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.05);
+}
+
+
+/* Missão Visão Valores */
+.mvv {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.mvv-item {
+    background: #fff;
+    padding: 25px 20px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mvv-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.mvv-icon {
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+}
+
+.mvv-item h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.mvv-item p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Responsivo */
+@media (max-width: 1000px) {
+    .sobre-nos-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    .mvv {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-nos {
+        padding: 80px 20px;
+    }
+}
+
+
+/* CONTACTOS */
+.contactos {
+    padding: 90px 40px;
+    background-color: #662c2c;
+    color: #fff;
+}
+
+.contactos-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* Informação */
+.contactos-info h2 {
+    font-size: 2.6rem;
+    margin-bottom: 20px;
+}
+
+.contactos-info p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+.contactos-info ul {
+    list-style: none;
+}
+
+.contactos-info li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.contactos-info span {
+    font-size: 1.3rem;
+}
+
+/* Formulário */
+.contactos-form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ffb50a;
+}
+
+.contactos-form button {
+    width: 100%;
+    padding: 15px;
+    background: #ffb50a;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.contactos-form button:hover {
+    background: #e0a208;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .contactos-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contactos {
+        padding: 80px 20px;
+    }
+}
+
+.sucesso-msg {
+    display: none;
+    margin-top: 15px;
+    color: #28a745;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* Mapa */
+
+.mapa {
+    margin-top: 50px;
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 350px;
+    border-radius: 14px;
+    border: none;
+    margin-top: -30px;
+}
+
+.mapa-titulo {
+    text-align: center;
+    font-size: 46px;
+    font-weight: 700;
+    color: #0a1f44;
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    position: relative;
+}
+
+/* Seta para baixo */
+.mapa-titulo::after {
+    content: "⌄";
+    display: block;
+    font-size: 48px;
+    color: #0a1f44; /* mesma cor do texto */
+    margin-top: -25px;
+    animation: setaDown 1.5s infinite ease-in-out;
+}
+
+/* Animação suave */
+@keyframes setaDown {
+    0% { transform: translateY(0); opacity: 0.4; }
+    50% { transform: translateY(12px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 0.4; }
+}
+    
+
+/* footer */
+
+.footer {
+    background: #662c2c;
+    color: #ccc;
+    padding: 80px 40px 30px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.footer h4 {
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.contacto-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+}
+
+.contacto-item i {
+    color: var(--principal);
+}
+
+.footer p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.redes-sociais {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Reset total dos links das redes sociais */
+.redes-sociais a {
+    background: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    display: flex;
+}
+
+/* Garante que não aparece barra nenhuma */
+.redes-sociais a:hover {
+    background: none !important;
+}
+
+
+.social-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ccc;
+    font-size: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-item i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+/* Cores oficiais apenas nos ícones */
+.social-item.facebook i {
+    color: #1877F2;
+}
+
+.social-item.instagram i {
+    color: #E4405F;
+}
+
+.social-item.whatsapp i {
+    color: #25D366;
+}
+
+/* Hover bonito sem barra */
+.social-item:hover {
+    transform: translateX(6px);
+    color: #fff;
+}
+
+.social-item:hover i {
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 0.85rem;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+/* ========================= */
+/* RESPONSIVO GLOBAL */
+/* ========================= */
+
+@media (max-width: 1200px) {
+    .container,
+    .sobre-nos-top,
+    .sobre-nos-bottom,
+    .contactos-container,
+    .footer-container {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 900px) {
+    /* Header */
+    .menu {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+        cursor: pointer;
+    }
+
+    .header {
+        padding: 15px 20px;
+    }
+
+    /* Hero */
+    .hero {
+        height: 70vh;
+    }
+
+    /* Sobre nós */
+    .sobre-nos-bottom {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contactos */
+    .contactos-container {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer */
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    /* Títulos */
+    h1 {
+        font-size: 28px;
+    }
+
+    .destinos h2 {
+        font-size: 28px;
+    }
+
+    .experiencia-content h2 {
+        font-size: 1.8rem;
+    }
+
+    /* Secções */
+    .services-section,
+    .destinos,
+    .sobre-nos,
+    .contactos {
+        padding: 60px 20px;
+    }
+
+    /* Cards serviços */
+    .card {
+        padding: 25px;
+    }
+
+    /* Hero texto */
+    .hero-content {
+        right: 20px;
+        left: 20px;
+        text-align: center;
+    }
+
+    /* Mapa */
+    .mapa iframe {
+        height: 280px;
+    }
+}
+
+/* BOTÃO VOLTAR AO TOPO */
+#btnTop {
+    position: fixed;
+    left: 20px;
+    bottom: 90px; /* acima dos ícones sociais */
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--principal);
+    color: #111;
+    border: none;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+#btnTop:hover {
+    transform: translateY(-6px);
+    background: #e0a208;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #btnTop {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+        right: 15px;
+        bottom: 80px;
+    }
+}
+
